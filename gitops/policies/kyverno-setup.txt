@@ -1,0 +1,23 @@
+Target namespace: kyverno
+Policies directory: gitops/policies/
+
+1. Install Kyverno v1.20.0 into the kyverno namespace
+-----------------------------------------------------
+kubectl create namespace kyverno --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply --server-side --force-conflicts \
+  -f https://github.com/kyverno/kyverno/releases/download/v1.20.0/install.yaml
+
+Wait until all Kyverno controller pods are Running/Ready:
+kubectl get pods -n kyverno -w
+
+2. Apply policy manifests from gitops/policies/
+-----------------------------------------------
+kubectl apply -f gitops/policies/
+
+Verify policies are active:
+kubectl get validatingpolicy
+
+3. Smoke-test enforcement in app-dev
+-------------------------------------
+kubectl run test-latest -n app-dev --image=nginx:latest --restart=Never
+(Expected: denied by admission webhook for using :latest)
