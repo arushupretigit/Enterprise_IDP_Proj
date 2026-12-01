@@ -86,7 +86,12 @@ jobs:
 
       # 2. Load tar into local Docker daemon for Trivy scan & push
       - name: Load image into Docker daemon
-        run: docker load -i /tmp/idp-sample-service.tar
+        id: load_image
+        run: |
+          LOAD_OUT=$(docker load -i /tmp/idp-sample-service.tar)
+          echo "$LOAD_OUT"
+          LOADED_REF=$(echo "$LOAD_OUT" | awk -F': ' '/Loaded image( ID)?:/ {print $2}' | tail -n 1)
+          echo "LOADED_IMAGE=$LOADED_REF" >> "$GITHUB_ENV"
 
       # 3. Scan the image with Trivy BEFORE pushing to GHCR
       - name: Scan container image with Trivy
@@ -111,13 +116,16 @@ jobs:
       - name: Tag and push verified image to GHCR
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
-          IMAGE_ID=$(docker image ls -q | head -n 1)
+          if [ -z "${LOADED_IMAGE}" ]; then
+            echo "Error: LOADED_IMAGE is empty"
+            exit 1
+          fi
           IMAGE_BASE="ghcr.io/${{ github.repository_owner }}/idp-sample-service"
-          docker tag "${IMAGE_ID}" "${IMAGE_BASE}:sha-${{ github.sha }}"
-          docker tag "${IMAGE_ID}" "${IMAGE_BASE}:latest"
+          docker tag "${LOADED_IMAGE}" "${IMAGE_BASE}:sha-${{ github.sha }}"
+          docker tag "${LOADED_IMAGE}" "${IMAGE_BASE}:latest"
           docker push "${IMAGE_BASE}:sha-${{ github.sha }}"
           docker push "${IMAGE_BASE}:latest"
-      
+          
       - name: Setup Kustomize
         uses: imranismail/setup-kustomize@v2
 
