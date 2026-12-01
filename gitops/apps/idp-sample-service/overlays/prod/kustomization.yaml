@@ -17,4 +17,4 @@ replicas:
 
 images:
   - name: ghcr.io/arushupretigit/idp-sample-service
-    newTag: "latest"
+    newTag: sha-b3ed1251ea4fc456209d433dca86623f04a9476b
