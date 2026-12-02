@@ -5,6 +5,7 @@ namespace: app-dev
 
 resources:
 - ../../base
+- ingress.yaml
 
 labels:
 - pairs:

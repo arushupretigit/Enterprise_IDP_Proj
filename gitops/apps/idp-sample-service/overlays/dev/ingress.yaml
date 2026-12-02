@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: idp-sample-service-dev
+  namespace: app-dev
+  annotations:
+    cert-manager.io/cluster-issuer: idp-selfsigned-issuer
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - sample-dev.idp.local
+      secretName: idp-sample-service-dev-tls
+  rules:
+    - host: sample-dev.idp.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: idp-sample-service
+                port:
+                  number: 80
