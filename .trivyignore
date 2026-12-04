@@ -1,0 +1,3 @@
+# Temporary ignore until Debian trixie ships openssl 3.5.10-1~deb13u1
+CVE-2026-107494 exp:2026-12-18
+CVE-2026-124709 exp:2026-12-18
