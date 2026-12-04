@@ -13,17 +13,17 @@ labels:
     environment: dev
 
 patches:
-  - target:
-      group: argoproj.io
-      version: v1alpha1
-      kind: Rollout
-      name: idp-sample-service
-    patch: |-
-      - op: replace
-        path: /spec/replicas
-        value: 2
+- patch: |-
+    - op: replace
+      path: /spec/replicas
+      value: 2
+  target:
+    group: argoproj.io
+    kind: Rollout
+    name: idp-sample-service
+    version: v1alpha1
 
 images:
 - name: ghcr.io/arushupretigit/idp-sample-service
   newName: ghcr.io/arushupretigit/idp-sample-service
-  newTag: sha-b3ed1251ea4fc456209d433dca86623f04a9476b
+  newTag: sha-2b686b74602a96aa16e75ea4c3109e3c2126f080
