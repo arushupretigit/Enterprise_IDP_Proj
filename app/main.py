@@ -15,7 +15,7 @@ APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to the IDP Sample Service!"
+        "message": "Welcome to the IDP Sample Service! Rollout1"
     }
 
 
