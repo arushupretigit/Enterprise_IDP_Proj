@@ -12,9 +12,16 @@ labels:
 - pairs:
     environment: dev
 
-replicas:
-- count: 1
-  name: idp-sample-service
+patches:
+  - target:
+      group: argoproj.io
+      version: v1alpha1
+      kind: Rollout
+      name: idp-sample-service
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 2
 
 images:
 - name: ghcr.io/arushupretigit/idp-sample-service
