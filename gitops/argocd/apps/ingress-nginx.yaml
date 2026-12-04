@@ -18,6 +18,12 @@ spec:
             enabled: true
           service:
             type: LoadBalancer
+          metrics:
+            enabled: true
+            serviceMonitor:
+              enabled: true
+              additionalLabels:
+                release: kube-prometheus-stack
   destination:
     server: https://kubernetes.default.svc
     namespace: ingress-nginx

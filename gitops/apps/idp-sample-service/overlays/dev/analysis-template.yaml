@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: idp-sample-service-success-rate
+spec:
+  metrics:
+    - name: http-5xx-ratio
+      interval: 15s
+      # Succeeds when 5xx error ratio stays below 5% (0.05)
+      successCondition: "result[0] < 0.05"
+      failureLimit: 1
+      provider:
+        prometheus:
+          address: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            (
+              sum(rate(nginx_ingress_controller_requests{exported_namespace="app-dev",ingress="idp-sample-service-dev",status=~"5.."}[1m]))
+              or vector(0)
+            )
+            /
+            (
+              sum(rate(nginx_ingress_controller_requests{exported_namespace="app-dev",ingress="idp-sample-service-dev"}[1m]))
+              or vector(1)
+            )

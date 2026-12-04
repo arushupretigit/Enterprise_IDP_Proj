@@ -6,6 +6,7 @@ namespace: app-dev
 resources:
 - ../../base
 - ingress.yaml
+- analysis-template.yaml
 
 labels:
 - pairs:

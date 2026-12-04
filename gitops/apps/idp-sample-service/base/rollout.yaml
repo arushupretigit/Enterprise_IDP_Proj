@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: idp-sample-service
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: idp-sample-service
+  template:
+    metadata:
+      labels:
+        app: idp-sample-service
+    spec:
+      containers:
+        - name: idp-sample-service
+          image: ghcr.io/arushupretigit/idp-sample-service
+          ports:
+            - containerPort: 8000
+  strategy:
+    canary:
+      canaryService: idp-sample-service-canary
+      stableService: idp-sample-service-stable
+      trafficRouting:
+        nginx:
+          stableIngress: idp-sample-service-dev
+      analysis:
+        templates:
+          - templateName: idp-sample-service-success-rate
+        startingStep: 1
+      steps:
+        - setWeight: 20
+        - pause:
+            duration: 30s
+        - setWeight: 50
+        - pause:
+            duration: 30s
+        - setWeight: 100

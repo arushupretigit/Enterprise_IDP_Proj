@@ -21,6 +21,7 @@ spec:
         prometheus:
           prometheusSpec:
             retention: 2h
+            serviceMonitorSelectorNilUsesHelmValues: false
             resources:
               requests:
                 cpu: 100m

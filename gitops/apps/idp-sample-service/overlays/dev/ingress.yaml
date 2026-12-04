@@ -19,6 +19,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: idp-sample-service
+                name: idp-sample-service-stable
                 port:
                   number: 80
