@@ -1,3 +1,4 @@
+(THIS .txt FILE IS FOR DEMO PURPOSES ONLY)
 Target namespace: argocd
 Application manifest path: gitops/argocd/apps/idp-sample-service-dev.yaml
 
