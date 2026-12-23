@@ -10,6 +10,7 @@ app = FastAPI(
 )
 
 APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
+APP_SECRET_KEY = os.getenv("APP_SECRET_KEY", "")
 
 
 @app.get("/")
@@ -31,4 +32,12 @@ def version():
     return {
         "application": "idp-sample-service",
         "version": APP_VERSION
+    }
+
+
+@app.get("/secret-status")
+def secret_status():
+    return {
+        "secret_configured": bool(APP_SECRET_KEY),
+        "secret_length": len(APP_SECRET_KEY),
     }
