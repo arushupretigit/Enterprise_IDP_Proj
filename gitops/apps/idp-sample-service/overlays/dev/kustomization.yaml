@@ -26,4 +26,4 @@ patches:
 images:
 - name: ghcr.io/arushupretigit/idp-sample-service
   newName: ghcr.io/arushupretigit/idp-sample-service
-  newTag: sha-32a1030faf129ff99d348ef57b940feab1f5208a
+  newTag: sha-de7dca8030ef6eb1623ebf80d69c4750f02a020b
